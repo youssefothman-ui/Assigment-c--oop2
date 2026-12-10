@@ -1,10 +1,43 @@
-﻿namespace Assigment_c__oop2
+﻿using System.Diagnostics.Metrics;
+using System.Xml.Linq;
+using static System.Net.Mime.MediaTypeNames;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+
+namespace Assigment_c__oop2
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            #region Q1 
+            // a) What is the difference between a class and a struct?
+
+            //Class:
+
+            //-A reference type.
+            //-Stored in the Heap.
+            //-Supports inheritance.
+            //- Can have constructors and methods.
+            //-When assigned to another variable, both variables refer to the same object
+
+            //Struct:
+            //-A value type.
+            //-Usually stored inline(depending on where it is declared).
+            //-Does not support inheritance from other structs or classes.
+            //-Suitable for small amounts of data.
+            //- When assigned to another variable, it creates a copy of the value.
+
+
+
+            // b) Why are classes more suitable than structs for large applications?
+
+
+            //Classes are more suitable because:
+            //1.They support inheritance and polymorphism.
+            //2.They make code easier to organize and maintain.
+            //3.They allow sharing objects between different parts of the application.
+            //4.They are better for representing complex objects and relationships.
+            #endregion
         }
     }
 }

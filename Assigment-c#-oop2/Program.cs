@@ -38,6 +38,24 @@ namespace Assigment_c__oop2
             //3.They allow sharing objects between different parts of the application.
             //4.They are better for representing complex objects and relationships.
             #endregion
+
+            #region Q2
+            //a) Which class is the parent class?
+
+            //Answer: Shipment
+
+            //b) Which class is the child class?
+
+            //Answer: ExpressShipment
+
+            //c) What members are inherited by ExpressShipment?
+
+            //Answer: TrackingCode property.
+
+            //d) Why is inheritance better than duplicating the same code in multiple classes?
+
+            //Answer: Because inheritance allows code reusability, reduces code duplication, and makes the code easier to maintain.
+            #endregion
         }
     }
 }

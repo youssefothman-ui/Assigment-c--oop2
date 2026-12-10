@@ -1,4 +1,5 @@
-﻿using System.Diagnostics.Metrics;
+﻿using SmartDeliveryManagement;
+using System.Diagnostics.Metrics;
 using System.Xml.Linq;
 using static System.Net.Mime.MediaTypeNames;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -56,6 +57,133 @@ namespace Assigment_c__oop2
 
             //Answer: Because inheritance allows code reusability, reduces code duplication, and makes the code easier to maintain.
             #endregion
+
+            #region PRACTICAL
+            Console.Write("Enter Center Name: ");
+            string centerName = Console.ReadLine();
+
+            DeliveryCenter center = new DeliveryCenter(centerName);
+
+            // Read Standard Shipment
+
+            Console.WriteLine("\n--- Standard Shipment ---");
+
+            StandardShipment standard = new StandardShipment(
+                ReadText("Tracking Code: "),
+                ReadText("Description: "),
+                ReadDecimal("Weight: "),
+                ReadDecimal("Delivery Fee: "),
+                ReadAddress()
+            );
+
+            // Read Express Shipment
+
+            Console.WriteLine("\n--- Express Shipment ---");
+
+            ExpressShipment express = new ExpressShipment(
+                ReadText("Tracking Code: "),
+                ReadText("Description: "),
+                ReadDecimal("Weight: "),
+                ReadDecimal("Delivery Fee: "),
+                ReadAddress(),
+                ReadDecimal("Extra Fee: ")
+            );
+
+            // Read International Shipment
+
+            Console.WriteLine("\n--- International Shipment ---");
+
+            InternationalShipment international = new InternationalShipment(
+                ReadText("Tracking Code: "),
+                ReadText("Description: "),
+                ReadDecimal("Weight: "),
+                ReadDecimal("Delivery Fee: "),
+                ReadAddress(),
+                ReadText("Destination Country: "),
+                ReadDecimal("Customs Fee: ")
+            );
+
+            // Add Shipments
+
+            center.AddShipment(standard);
+            center.AddShipment(express);
+            center.AddShipment(international);
+
+            // Print All Shipments
+
+            Console.WriteLine("\n========== ALL SHIPMENTS ==========");
+            center.PrintAllShipments();
+
+            // Search using Tracking Code Indexer
+
+            Console.Write("\nEnter Tracking Code to Search: ");
+            string searchCode = Console.ReadLine();
+
+            Shipment result = center[searchCode];
+
+            if (result != null)
+            {
+                Console.WriteLine("\nShipment Found:");
+                result.PrintShipment();
+            }
+            else
+            {
+                Console.WriteLine("Shipment Not Found.");
+            }
+
+            // Remove Shipment
+
+            Console.Write("\nEnter Tracking Code to Remove: ");
+            string removeCode = Console.ReadLine();
+
+            bool removed = center.RemoveShipment(removeCode);
+
+            if (removed)
+                Console.WriteLine("Shipment Removed Successfully.");
+            else
+                Console.WriteLine("Shipment Not Found.");
+
+            // Print Remaining Shipments
+
+            Console.WriteLine("\n========== REMAINING SHIPMENTS ==========");
+            center.PrintAllShipments();
+        }
+
+        // Helper Methods
+
+        static string ReadText(string message)
+        {
+            Console.Write(message);
+            return Console.ReadLine();
+        }
+
+        static decimal ReadDecimal(string message)
+        {
+            decimal value;
+
+            while (true)
+            {
+                Console.Write(message);
+
+                if (decimal.TryParse(Console.ReadLine(), out value) && value >= 0)
+                    return value;
+
+                Console.WriteLine("Please enter a valid non-negative number.");
+            }
+        }
+
+        static DeliveryAddress ReadAddress()
+        {
+            Console.Write("City: ");
+            string city = Console.ReadLine();
+
+            Console.Write("Street: ");
+            string street = Console.ReadLine();
+
+            return new DeliveryAddress(city, street);
         }
     }
 }
+
+            #endregion
+        
